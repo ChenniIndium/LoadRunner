@@ -1,0 +1,16 @@
+name: Test VPN Runner
+
+on: [workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Verify network
+        run: |
+          echo "Running inside VPN-connected Horizon VM"
+          ipconfig
+          ping internal-server.company.local || echo "VPN not working!"
